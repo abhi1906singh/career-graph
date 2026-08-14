@@ -324,29 +324,47 @@ async function seed() {
     // Technology → Related Technology
     // --------------------------------------------------
 
-    const technologyRelationships = [
-      ["Next.js", "React"],
-      ["Nuxt.js", "Vue"],
-      ["Express.js", "Node.js"],
-      ["Apollo GraphQL", "GraphQL"],
-      ["Redux Toolkit", "React"],
-      ["Tailwind CSS", "Next.js"],
-      ["MongoDB", "Node.js"],
-      ["PostgreSQL", "Node.js"],
-      ["Docker", "AWS"],
-    ];
+// Technology → Technology
+const technologyRelationships = [
+  ["Express.js", "Node.js"],
+  ["MongoDB", "Node.js"],
+  ["PostgreSQL", "Node.js"],
+  ["Docker", "AWS"],
+];
 
-    for (const [from, to] of technologyRelationships) {
-      await session.run(
-        `
-        MATCH (a:Technology {name: $from})
-        MATCH (b:Technology {name: $to})
-        CREATE (a)-[:RELATED_TO]->(b)
-        CREATE (b)-[:RELATED_TO]->(a)
-        `,
-        { from, to }
-      );
-    }
+for (const [from, to] of technologyRelationships) {
+  await session.run(
+    `
+    MATCH (a:Technology {name: $from})
+    MATCH (b:Technology {name: $to})
+    CREATE (a)-[:RELATED_TO]->(b)
+    CREATE (b)-[:RELATED_TO]->(a)
+    `,
+    { from, to }
+  );
+}
+
+// Technology → Skill
+const technologySkillRelationships = [
+  ["Next.js", "React"],
+  ["Next.js", "TypeScript"],
+  ["Nuxt.js", "Vue"],
+  ["Apollo GraphQL", "GraphQL"],
+  ["Redux Toolkit", "React"],
+  ["Tailwind CSS", "UI Development"],
+];
+ 
+for (const [technology, skill] of technologySkillRelationships) {
+  await session.run(
+    `
+    MATCH (t:Technology {name: $technology})
+    MATCH (s:Skill {name: $skill})
+    CREATE (t)-[:RELATED_TO]->(s)
+    CREATE (s)-[:RELATED_TO]->(t)
+    `,
+    { technology, skill }
+  );
+}
 
     // --------------------------------------------------
     // Job Role → Required Skills
