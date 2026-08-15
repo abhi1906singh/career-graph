@@ -231,6 +231,7 @@ export default function Home() {
         {profile && (
           <CareerPathExplorer
             skills={profile.skills}
+            key={profile.name}
           />
         )}
       </div>
